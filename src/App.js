@@ -14,6 +14,11 @@ import UserRole from "./components/UserRole";
 import Customer from "./components/Customer";
 // import GoogleLogin from "./components/GoogleLogin";
 import NoPage from "./NoPage";
+import Login from "./components/Login";
+import Register from "./components/Register";
+import Protected from "./components/Protected";
+import Home from "./components/Home";
+import Profile from "./components/Profile";
 // import { GoogleOAuthProvider } from "@react-oauth/google";
 function Sidebar() {
   const location = useLocation();
@@ -23,6 +28,28 @@ function Sidebar() {
       <div className="p-3">
         {/* <h4 className="mb-4"><i className="bi bi-grid-fill me-2"></i>Navigation</h4> */}
         <ul className="nav nav-pills flex-column gap-2">
+          <li className="nav-item">
+            <Link
+              to="/home"
+              className={`nav-link d-flex align-items-center ${
+                location.pathname === "/home" ? "active" : "text-light"
+              }`}
+            >
+              <i className="bi bi-speedometer2 me-2"></i> Facebook Login{" "}
+              <span className="badge bg-primary ms-auto">New</span>
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link
+              to="/profile"
+              className={`nav-link d-flex align-items-center ${
+                location.pathname === "/profile" ? "active" : "text-light"
+              }`}
+            >
+              <i className="bi bi-speedometer2 me-2"></i> Profile{" "}
+              <span className="badge bg-primary ms-auto">New</span>
+            </Link>
+          </li>
           <li className="nav-item">
             <Link
               to="/dashboard"
@@ -86,12 +113,38 @@ function Sidebar() {
           </li>
           <li className="nav-item">
             <Link
+              to="/register"
+              className={`nav-link d-flex align-items-center ${
+                location.pathname === "/register" ? "active" : "text-light"
+              }`}
+            >
+              <i className="bi bi-house-fill me-2"></i> Register{" "}
+              <span className="badge bg-warning text-dark ms-auto">
+                Updated
+              </span>
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link
               to="/login"
               className={`nav-link d-flex align-items-center ${
                 location.pathname === "/login" ? "active" : "text-light"
               }`}
             >
               <i className="bi bi-house-fill me-2"></i> Login{" "}
+              <span className="badge bg-warning text-dark ms-auto">
+                Updated
+              </span>
+            </Link>
+          </li>
+          <li className="nav-item">
+            <Link
+              to="/protected"
+              className={`nav-link d-flex align-items-center ${
+                location.pathname === "/protected" ? "active" : "text-light"
+              }`}
+            >
+              <i className="bi bi-house-fill me-2"></i> Protected{" "}
               <span className="badge bg-warning text-dark ms-auto">
                 Updated
               </span>
@@ -118,13 +171,16 @@ function App() {
         <Sidebar />
         <div className="flex-grow-1 p-4">
           <Routes>
+            <Route path="/home" element={<Home />} />
+            <Route path="/profile" element={<Profile />} />
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/role" element={<Role />} />
             <Route path="/user" element={<User />} />
             <Route path="/userRole" element={<UserRole />} />
             <Route path="/customer" element={<Customer />} />
-            {/* <Route path="/login" element={<GoogleAuthWrapper />} />
-            <Route path="/" element={<Navigate to="/login" />} /> */}
+            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/protected" element={<Protected />} />
             <Route path="*" element={<NoPage />} />
             <Route />
           </Routes>
